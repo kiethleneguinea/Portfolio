@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kit Portfolio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="light-mode">
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="#home" class="nav-link">Home</a>
+      <a href="#about" class="nav-link">About</a>
+      <a href="#projects" class="nav-link">Projects</a>
+      <a href="#skills" class="nav-link">Skills</a>
+      <a href="#contact" class="nav-link">Contact</a>
+      <!-- Dark Mode Toggle Button -->
+      <button id="darkModeToggle">☾ Dark Mode</button>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="hero-container">
+      <div class="hero-image">
+        <img src="kitkat.jpg" alt="Kiethlene Guinea" class="profile-image">
+      </div>
+      <div class="hero-content">
+        <h1 class="hero-title">Hi, I'm Kiethlene Guinea</h1>
+        <p class="hero-subtitle">Aspiring web developer passionate about building efficient, user-friendly applications</p>
+        <button class="cta-button" onclick="document.getElementById('projects').scrollIntoView({behavior: 'smooth'})">View my work</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="about">
+    <div class="container">
+      <h2 class="section-title">ABOUT ME</h2>
+      <div class="about-content">
+        <p id="bio-text" class="about-text">
+          I am an Information Technology student at Caraga State University with a strong passion for web development. 
+          I enjoy creating applications that solve real-world problems and enhance user experiences through clean, functional, and user-centered design.
+        </p>
+        <!-- Edit Bio Button -->
+        <button id="editBioBtn">✏ Edit</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects" class="projects">
+    <div class="container">
+      <h2 class="section-title">PROJECTS</h2>
+      <div class="projects-grid">
+        <div class="project-item">
+          <div class="project-image">
+            <img src="guro.jpg" alt="Guro" class="project-img">
+          </div>
+          <div class="project-content">
+            <h3 class="project-title">Guro</h3>
+            <p class="project-description">Guro is a tutoring platform for CCIS students at CSU that connects learners with verified tutors, offering a safe and organized way to get academic support.</p>
+          </div>
+        </div>
+        <div class="project-item">
+          <div class="project-image">
+            <img src="studentnotes.jpg" alt="Student Notes" class="project-img">
+          </div>
+          <div class="project-content">
+            <h3 class="project-title">Retail Product Management System</h3>
+            <p class="project-description">A web app for students to easily create, organize, and access notes anytime.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills" class="skills">
+    <div class="container">
+      <h2 class="section-title">SKILLS</h2>
+      <div class="skills-content">
+        <div class="skills-list">
+          <span class="skill-tag">HTML</span>
+          <span class="skill-tag">CSS</span>
+          <span class="skill-tag">C Programming</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact">
+    <div class="container">
+      <h2 class="section-title">CONTACT</h2>
+      <div class="contact-content">
+        <div class="contact-item"><strong>Email:</strong> kiethleneg@gmail.com</div>
+        <div class="contact-item"><strong>Phone Number:</strong> +639945101817</div>
+        <div class="contact-item"><strong>Facebook:</strong> Kieth Guinea</div>
+        <div class="contact-item"><strong>LinkedIn:</strong> Kiethlene Guinea</div>
+        <div class="contact-item"><strong>GitHub:</strong> kiethleneguinea</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; Kiethlene. All rights reserved</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    // Dark/Light Mode Toggle
+    const toggleBtn = document.getElementById("darkModeToggle");
+    const body = document.body;
+
+    toggleBtn.addEventListener("click", () => {
+      body.classList.toggle("light-mode");
+      body.classList.toggle("dark-mode");
+
+      if (body.classList.contains("light-mode")) {
+        toggleBtn.textContent = "☾ Dark Mode";
+      } else {
+        toggleBtn.textContent = "☀ Light Mode";
+      }
+    });
+
+    // Editable Bio Section
+    const bioText = document.getElementById("bio-text");
+    const editBtn = document.getElementById("editBioBtn");
+
+    editBtn.addEventListener("click", () => {
+      if (bioText.isContentEditable) {
+        bioText.contentEditable = "false";
+        editBtn.textContent = "✏ Edit";
+      } else {
+        bioText.contentEditable = "true";
+        bioText.focus();
+        editBtn.textContent = "💾 Save";
+      }
+    });
+  </script>
+</body>
+</html>
